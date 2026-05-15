@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ClearDesk · People Desk AI · ProGrowth People Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pgp-dark:#1E1E1E;
+  --pgp-charcoal:#2C2C2A;
+  --pgp-mid:#3A3A38;
+  --pgp-accent:#E8A838;
+  --pgp-accent-light:#F5C96A;
+  --pgp-accent-dark:#C4881A;
+  --pgp-green:#2D9B6F;
+  --pgp-green-light:#E8F5EF;
+  --pgp-green-dark:#1A6B4A;
+  --pgp-surface:#F7F6F3;
+  --pgp-surface2:#EFEFEC;
+  --pgp-border:#E0DED8;
+  --pgp-border2:#CCCAC3;
+  --pgp-text:#1E1E1E;
+  --pgp-text2:#5A5955;
+  --pgp-text3:#8A8880;
+  --pgp-white:#FFFFFF;
+  --pgp-amber-bg:#FEF3DC;
+  --pgp-amber-text:#9A6510;
+  --pgp-red-bg:#FDECEC;
+  --pgp-red-text:#A03030;
+  --r-md:8px;
+  --r-lg:12px;
+  --r-xl:16px;
+}
+
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--pgp-charcoal);color:var(--pgp-text)}
+
+/* ── Page shell ── */
+.page{min-height:100vh;display:flex;flex-direction:column}
+
+/* ── Top nav bar ── */
+.topbar{background:var(--pgp-dark);border-bottom:1px solid rgba(255,255,255,0.08);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.pgp-logo{display:flex;align-items:center;gap:8px}
+.pgp-logo-mark{width:32px;height:32px;background:var(--pgp-accent);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:16px;color:var(--pgp-dark);font-weight:400;letter-spacing:-0.5px}
+.pgp-logo-text{font-size:13px;font-weight:500;color:var(--pgp-white);letter-spacing:0.2px}
+.pgp-logo-sub{font-size:10px;color:rgba(255,255,255,0.4);margin-top:1px}
+.topbar-divider{width:1px;height:28px;background:rgba(255,255,255,0.12)}
+.topbar-product{display:flex;align-items:center;gap:7px}
+.topbar-product-icon{width:24px;height:24px;background:var(--pgp-green);border-radius:5px;display:flex;align-items:center;justify-content:center}
+.topbar-product-icon svg{width:13px;height:13px;fill:white}
+.topbar-product-name{font-size:13px;font-weight:500;color:var(--pgp-white)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.topbar-badge{font-size:10px;background:rgba(232,168,56,0.15);color:var(--pgp-accent);border:1px solid rgba(232,168,56,0.3);padding:3px 9px;border-radius:20px;font-weight:500;letter-spacing:0.3px}
+.topbar-context{font-size:11px;color:rgba(255,255,255,0.35)}
+
+/* ── Hero banner ── */
+.hero{background:var(--pgp-dark);border-bottom:1px solid rgba(255,255,255,0.06);padding:24px;text-align:center}
+.hero-eyebrow{font-size:10px;color:var(--pgp-accent);text-transform:uppercase;letter-spacing:1.5px;font-weight:500;margin-bottom:10px}
+.hero-title{font-family:'DM Serif Display',serif;font-size:28px;color:var(--pgp-white);line-height:1.2;margin-bottom:8px;font-weight:400}
+.hero-title span{color:var(--pgp-accent)}
+.hero-sub{font-size:13px;color:rgba(255,255,255,0.45);max-width:520px;margin:0 auto 14px;line-height:1.6}
+.hero-pills{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:500}
+.pill-org{background:rgba(45,155,111,0.15);color:#5DCAA5;border:1px solid rgba(45,155,111,0.25)}
+.pill-demo{background:rgba(232,168,56,0.12);color:var(--pgp-accent);border:1px solid rgba(232,168,56,0.25)}
+.pill-ai{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.45);border:1px solid rgba(255,255,255,0.1)}
+
+/* ── Main layout ── */
+.main{flex:1;display:flex;gap:0;max-width:1100px;margin:0 auto;width:100%;padding:24px;gap:20px;align-items:flex-start}
+
+/* ── Left panel ── */
+.left-panel{width:260px;flex-shrink:0;display:flex;flex-direction:column;gap:14px}
+
+.panel-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r-lg);padding:14px}
+.panel-card-title{font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:rgba(255,255,255,0.35);font-weight:500;margin-bottom:10px}
+
+.guide-step{display:flex;gap:9px;margin-bottom:10px;align-items:flex-start}
+.guide-step:last-child{margin-bottom:0}
+.guide-num{width:18px;height:18px;border-radius:50%;background:var(--pgp-accent);color:var(--pgp-dark);font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.guide-text{font-size:12px;color:rgba(255,255,255,0.6);line-height:1.5}
+.guide-text strong{color:rgba(255,255,255,0.85);font-weight:500}
+
+.flow-item{padding:8px 10px;border-radius:var(--r-md);border:1px solid rgba(255,255,255,0.07);margin-bottom:6px;cursor:pointer;transition:all 0.15s}
+.flow-item:last-child{margin-bottom:0}
+.flow-item:hover{border-color:rgba(232,168,56,0.3);background:rgba(232,168,56,0.05)}
+.flow-item-title{font-size:11px;font-weight:500;color:rgba(255,255,255,0.75);margin-bottom:2px}
+.flow-item-sub{font-size:10px;color:rgba(255,255,255,0.35);line-height:1.4}
+.flow-tag{display:inline-block;font-size:9px;padding:1px 5px;border-radius:3px;margin-top:4px;font-weight:500}
+.ft-riya{background:rgba(45,155,111,0.15);color:#5DCAA5}
+.ft-arjun{background:rgba(232,168,56,0.12);color:var(--pgp-accent)}
+
+.disclaimer{background:rgba(232,168,56,0.06);border:1px solid rgba(232,168,56,0.15);border-radius:var(--r-md);padding:10px 12px}
+.disclaimer-title{font-size:10px;font-weight:500;color:var(--pgp-accent);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px}
+.disclaimer-text{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5}
+
+.arch-row{display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:11px;color:rgba(255,255,255,0.55)}
+.arch-row:last-child{margin-bottom:0}
+.arch-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.arch-dot.green{background:var(--pgp-green)}
+.arch-dot.amber{background:var(--pgp-accent)}
+.arch-dot.gray{background:rgba(255,255,255,0.25)}
+
+/* ── Chat window ── */
+.chat-wrap{flex:1;min-width:0;display:flex;flex-direction:column}
+
+.chat-chrome{background:var(--pgp-white);border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;height:680px;border:1px solid var(--pgp-border)}
+
+.chat-header{background:var(--pgp-charcoal);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.ch-left{display:flex;align-items:center;gap:9px}
+.ch-icon{width:28px;height:28px;background:var(--pgp-green);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.ch-icon svg{width:14px;height:14px;fill:white}
+.ch-name{font-size:13px;font-weight:500;color:var(--pgp-white)}
+.ch-sub{font-size:10px;color:rgba(255,255,255,0.4);margin-top:1px}
+.ch-status{display:flex;align-items:center;gap:5px;font-size:11px;color:rgba(255,255,255,0.4)}
+.ch-status-dot{width:7px;height:7px;border-radius:50%;background:#4CAF8A}
+.psw{display:flex;gap:3px;background:rgba(255,255,255,0.08);border-radius:6px;padding:3px}
+.pb{padding:4px 10px;border-radius:4px;font-size:11px;font-weight:500;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,0.5);transition:all 0.15s;font-family:'DM Sans',sans-serif}
+.pb.on{background:var(--pgp-green);color:white}
+
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px;background:var(--pgp-surface)}
+.chat-body::-webkit-scrollbar{width:4px}
+.chat-body::-webkit-scrollbar-track{background:transparent}
+.chat-body::-webkit-scrollbar-thumb{background:var(--pgp-border2);border-radius:2px}
+
+.chat-footer{border-top:1px solid var(--pgp-border);padding:10px 14px;background:var(--pgp-white);flex-shrink:0}
+.input-row{display:flex;gap:7px;align-items:center}
+.ci{flex:1;padding:9px 13px;font-size:13px;border:1px solid var(--pgp-border);border-radius:var(--r-md);background:var(--pgp-surface);color:var(--pgp-text);outline:none;font-family:'DM Sans',sans-serif;transition:border-color 0.15s}
+.ci:focus{border-color:var(--pgp-green)}
+.send-btn{width:35px;height:35px;background:var(--pgp-green);border:none;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background 0.15s}
+.send-btn:hover{background:var(--pgp-green-dark)}
+.send-btn svg{width:15px;height:15px;fill:white}
+.chat-pw{text-align:center;font-size:10px;color:var(--pgp-text3);margin-top:7px}
+.chat-pw a{color:var(--pgp-accent);text-decoration:none}
+
+/* ── Messages ── */
+.mr{display:flex;gap:8px;align-items:flex-start}
+.mr.u{flex-direction:row-reverse}
+.av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0;font-family:'DM Sans',sans-serif}
+.av.ai{background:var(--pgp-green);color:white}
+.av.u-riya{background:#E6F1FB;color:#185FA5}
+.av.u-arjun{background:#FEF3DC;color:#9A6510}
+.bub{max-width:86%;padding:10px 13px;border-radius:var(--r-lg);font-size:13px;line-height:1.6;color:var(--pgp-text)}
+.bub.ai{background:white;border:1px solid var(--pgp-border);border-top-left-radius:3px}
+.bub.u{background:var(--pgp-green);color:white;border-top-right-radius:3px;font-size:13px}
+
+/* ── Options ── */
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.opt{padding:6px 13px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--pgp-border2);background:var(--pgp-surface);color:var(--pgp-text);transition:all 0.15s;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.opt:hover{border-color:var(--pgp-green);color:var(--pgp-green-dark);background:var(--pgp-green-light)}
+.opt.mg{border-color:var(--pgp-green);color:var(--pgp-green-dark)}
+.opt.mo{border-color:var(--pgp-accent-dark);color:var(--pgp-amber-text)}
+.opt.mb{border-color:#A03030;color:var(--pgp-red-text)}
+
+/* ── Category grid ── */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.cat{padding:10px 11px;border-radius:var(--r-md);border:1px solid var(--pgp-border);background:var(--pgp-surface);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:8px}
+.cat:hover{border-color:var(--pgp-green);background:var(--pgp-green-light)}
+.cat svg{width:15px;height:15px;flex-shrink:0;color:var(--pgp-text3)}
+.cat:hover svg{color:var(--pgp-green)}
+.cat-label{font-size:12px;font-weight:500;color:var(--pgp-text)}
+.cat-sub{font-size:10px;color:var(--pgp-text3);margin-top:1px}
+
+/* ── Info cards ── */
+.ic{background:var(--pgp-surface);border:1px solid var(--pgp-border);border-radius:var(--r-md);padding:10px 12px;margin-top:8px}
+.ir{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--pgp-border);font-size:12px}
+.ir:last-child{border-bottom:none}
+.il{color:var(--pgp-text2)}
+.iv{font-weight:500;color:var(--pgp-text)}
+.iv.g{color:var(--pgp-green-dark)}
+.iv.a{color:var(--pgp-amber-text)}
+
+/* ── Badges ── */
+.bdg{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:500;padding:2px 6px;border-radius:3px;margin-right:4px}
+.bf{background:var(--pgp-green-light);color:var(--pgp-green-dark)}
+.bp{background:var(--pgp-amber-bg);color:var(--pgp-amber-text)}
+.src{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:500}
+.sp{background:var(--pgp-green-light);color:var(--pgp-green-dark)}
+.sl{background:#E6F1FB;color:#185FA5}
+.sr{background:var(--pgp-amber-bg);color:var(--pgp-amber-text)}
+
+/* ── Highlight box ── */
+.hl{background:var(--pgp-green-light);border-left:3px solid var(--pgp-green);border-radius:0 var(--r-md) var(--r-md) 0;padding:8px 10px;margin-top:8px;font-size:12px;color:var(--pgp-green-dark);line-height:1.5}
+
+/* ── Resolution card ── */
+.rc{background:white;border:1px solid var(--pgp-border);border-radius:var(--r-lg);padding:11px 13px}
+.rq{font-size:12.5px;font-weight:500;color:var(--pgp-text);margin-bottom:9px}
+.rbs{display:flex;gap:6px;flex-wrap:wrap}
+.rb{padding:5px 13px;border-radius:var(--r-md);font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--pgp-border2);background:white;color:var(--pgp-text);font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.rb.y{border-color:var(--pgp-green);color:var(--pgp-green-dark)}
+.rb.y:hover{background:var(--pgp-green-light)}
+.rb.pt{border-color:var(--pgp-accent-dark);color:var(--pgp-amber-text)}
+.rb.pt:hover{background:var(--pgp-amber-bg)}
+.rb.n{border-color:#A03030;color:var(--pgp-red-text)}
+.rb.n:hover{background:var(--pgp-red-bg)}
+
+/* ── Typing dots ── */
+.tdots{display:flex;gap:4px;padding:3px 0}
+.tdots span{width:5px;height:5px;background:var(--pgp-text3);border-radius:50%;animation:bn 1.2s infinite}
+.tdots span:nth-child(2){animation-delay:.2s}
+.tdots span:nth-child(3){animation-delay:.4s}
+@keyframes bn{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+
+/* ── Clarify input ── */
+.cl-inp{width:100%;padding:7px 10px;font-size:12.5px;border:1px solid var(--pgp-border);border-radius:var(--r-md);background:var(--pgp-surface);color:var(--pgp-text);outline:none;font-family:'DM Sans',sans-serif;margin-top:8px}
+.cl-inp:focus{border-color:var(--pgp-green)}
+.cl-send{margin-top:6px;padding:6px 14px;background:var(--pgp-green);border:none;border-radius:var(--r-md);color:white;font-size:12px;cursor:pointer;font-weight:500;font-family:'DM Sans',sans-serif}
+.cl-send:hover{background:var(--pgp-green-dark)}
+
+/* ── Draft message ── */
+.draft-box{background:var(--pgp-surface);border:1px solid var(--pgp-border);border-radius:var(--r-md);padding:10px 12px;margin-top:8px;font-size:12px;line-height:1.7;color:var(--pgp-text);font-style:italic}
+
+/* ── Right panel ── */
+.right-panel{width:220px;flex-shrink:0;display:flex;flex-direction:column;gap:14px}
+
+@media(max-width:900px){.left-panel,.right-panel{display:none}.main{padding:16px}.main{justify-content:center}}
+@media(max-width:600px){.hero-title{font-size:20px}.main{padding:10px}.chat-wrap{width:100%}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- Top nav -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="pgp-logo">
+      <div class="pgp-logo-mark">PG</div>
+      <div>
+        <div class="pgp-logo-text">ProGrowth People Solutions</div>
+        <div class="pgp-logo-sub">progrowthpeople.com</div>
+      </div>
+    </div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-product">
+      <div class="topbar-product-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </div>
+      <div class="topbar-product-name">ClearDesk</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="topbar-badge">Demo Build</span>
+    <span class="topbar-context">Built for Saurabh · May 2026</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-eyebrow">A ProGrowth Product Concept</div>
+  <div class="hero-title">Meet <span>ClearDesk</span> — your AI People Partner</div>
+  <div class="hero-sub">An always-on AI that handles the entire people ops function for growing startups — from salary queries to sensitive conversations. Context-aware, warm, and honest.</div>
+  <div class="hero-pills">
+    <span class="pill pill-org">Zyla Technologies · 200 employees · Series B</span>
+    <span class="pill pill-demo">Interactive Demo</span>
+    <span class="pill pill-ai">Powered by AI</span>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+  <!-- Left panel -->
+  <div class="left-panel">
+
+    <div class="panel-card">
+      <div class="panel-card-title">How to explore</div>
+      <div class="guide-step">
+        <div class="guide-num">1</div>
+        <div class="guide-text">Switch between <strong>Riya</strong> (2yr PM) and <strong>Arjun</strong> (3-month sales) using the toggle</div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">2</div>
+        <div class="guide-text">Tap <strong>Say Hi</strong> to begin — the AI greets you first</div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">3</div>
+        <div class="guide-text">Select a <strong>category</strong>, then let the conversation unfold</div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">4</div>
+        <div class="guide-text">Or just <strong>type freely</strong> — the AI handles open questions too</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-card-title">Recommended flows</div>
+      <div class="flow-item" onclick="triggerFlow('comp')">
+        <div class="flow-title" style="font-size:11px;font-weight:500;color:rgba(255,255,255,0.75);margin-bottom:2px">Full compensation deep-dive</div>
+        <div class="flow-sub" style="font-size:10px;color:rgba(255,255,255,0.35);line-height:1.4">Riya asks for her complete pay picture — salary, variable, PF, referral bonus</div>
+        <span class="flow-tag ft-riya">Riya · L2 depth</span>
+      </div>
+      <div class="flow-item" onclick="triggerFlow('conflict')">
+        <div class="flow-title" style="font-size:11px;font-weight:500;color:rgba(255,255,255,0.75);margin-bottom:2px">Manager conflict resolution</div>
+        <div class="flow-sub" style="font-size:10px;color:rgba(255,255,255,0.35);line-height:1.4">Arjun has a conflict — AI listens, advises, and drafts an HR message</div>
+        <span class="flow-tag ft-arjun">Arjun · Emotional IQ</span>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <div class="disclaimer-title">About this demo</div>
+      <div class="disclaimer-text">All data is fictional and created for demonstration purposes. Zyla Technologies is a fictional company. No real employee data is used. In production, ClearDesk connects to your HRMS, payroll system, or a structured Google Sheet.</div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-card-title">How data flows in</div>
+      <div class="arch-row"><div class="arch-dot green"></div>HRMS (Darwinbox, Keka, Zoho)</div>
+      <div class="arch-row"><div class="arch-dot green"></div>Payroll (GreytHR, Razorpay)</div>
+      <div class="arch-row"><div class="arch-dot amber"></div>Google Sheet (pre-HRMS orgs)</div>
+      <div class="arch-row"><div class="arch-dot amber"></div>Policy docs (PDF, Notion, GDrive)</div>
+      <div class="arch-row"><div class="arch-dot gray"></div>Slack / MS Teams (employee channel)</div>
+    </div>
+
+  </div>
+
+  <!-- Chat -->
+  <div class="chat-wrap">
+    <div class="chat-chrome">
+      <div class="chat-header">
+        <div class="ch-left">
+          <div class="ch-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <div>
+            <div class="ch-name">ClearDesk</div>
+            <div class="ch-sub">Zyla Technologies · People Desk</div>
+          </div>
+          <div class="ch-status"><div class="ch-status-dot"></div>Always online</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="psw">
+            <button class="pb on" onclick="switchP('riya')" id="br">Riya Sharma</button>
+            <button class="pb" onclick="switchP('arjun')" id="ba">Arjun Mehta</button>
+          </div>
+        </div>
+      </div>
+      <div class="chat-body" id="body"></div>
+      <div class="chat-footer">
+        <div class="input-row">
+          <input class="ci" id="ci" type="text" placeholder="Or type your question directly…" onkeydown="if(event.key==='Enter')sendFree()"/>
+          <button class="send-btn" onclick="sendFree()" aria-label="Send">
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </button>
+        </div>
+        <div class="chat-pw">Powered by ClearDesk AI · <a href="https://progrowthpeople.com" target="_blank">ProGrowth People Solutions</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="right-panel">
+
+    <div class="panel-card">
+      <div class="panel-card-title">What ClearDesk handles</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);display:flex;gap:6px;align-items:flex-start"><span style="color:#5DCAA5;margin-top:1px">✓</span>Leave balances & policies</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);display:flex;gap:6px;align-items:flex-start"><span style="color:#5DCAA5;margin-top:1px">✓</span>Salary, variable & PF queries</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);display:flex;gap:6px;align-items:flex-start"><span style="color:#5DCAA5;margin-top:1px">✓</span>Appraisal & increment info</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);display:flex;gap:6px;align-items:flex-start"><span style="color:#5DCAA5;margin-top:1px">✓</span>WFH, travel, referral policies</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);display:flex;gap:6px;align-items:flex-start"><span style="color:#5DCAA5;margin-top:1px">✓</span>Reimbursement processes</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);display:flex;gap:6px;align-items:flex-start"><span style="color:#5DCAA5;margin-top:1px">✓</span>Grievances & sensitive issues</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);display:flex;gap:6px;align-items:flex-start"><span style="color:#5DCAA5;margin-top:1px">✓</span>Exit & notice period queries</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.55);display:flex;gap:6px;align-items:flex-start"><span style="color:#5DCAA5;margin-top:1px">✓</span>New employee onboarding Qs</div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-card-title">Response modes</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="padding:7px 9px;background:rgba(45,155,111,0.1);border:1px solid rgba(45,155,111,0.2);border-radius:6px">
+          <div style="font-size:10px;font-weight:500;color:#5DCAA5;margin-bottom:3px">Confirmed</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);line-height:1.4">Full answer from policy or personal data</div>
+        </div>
+        <div style="padding:7px 9px;background:rgba(232,168,56,0.08);border:1px solid rgba(232,168,56,0.2);border-radius:6px">
+          <div style="font-size:10px;font-weight:500;color:var(--pgp-accent);margin-bottom:3px">Partial</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);line-height:1.4">Knows some, flags uncertainty, suggests next step</div>
+        </div>
+        <div style="padding:7px 9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:6px">
+          <div style="font-size:10px;font-weight:500;color:rgba(255,255,255,0.5);margin-bottom:3px">Escalate</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);line-height:1.4">For sensitive or complex matters — offers to draft HR message</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-card-title">Integrates with</div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="font-size:11px;color:rgba(255,255,255,0.45)">Slack · MS Teams</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.45)">Darwinbox · Keka · Zoho People</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.45)">GreytHR · Razorpay Payroll</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.45)">Google Drive · Notion · PDFs</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.45)">Google Sheets (pre-HRMS)</div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /main -->
+
+</div><!-- /page -->
+
+<script>
+const P={
+  riya:{name:'Riya',full:'Riya Sharma',init:'RS',avCls:'u-riya'},
+  arjun:{name:'Arjun',full:'Arjun Mehta',init:'AM',avCls:'u-arjun'}
+};
+let cp='riya',busy=false;
+
+function switchP(p){cp=p;document.getElementById('br').classList.toggle('on',p==='riya');document.getElementById('ba').classList.toggle('on',p==='arjun');busy=false;render();}
+
+function B(id){return document.getElementById(id);}
+function body(){return B('body');}
+function scroll(){body().scrollTop=9999;}
+
+function svgAI(){return'<svg viewBox="0 0 24 24" width="13" height="13" fill="white"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>';}
+function svgUp(){return'<svg viewBox="0 0 24 24" width="15" height="15" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';}
+
+function mkRow(isUser){
+  const row=document.createElement('div');
+  row.className='mr'+(isUser?' u':'');
+  const av=document.createElement('div');
+  if(isUser){av.className='av '+P[cp].avCls;av.textContent=P[cp].init;}
+  else{av.className='av ai';av.innerHTML=svgAI();}
+  row.appendChild(av);
+  return row;
+}
+
+function addMsg(html,isUser,withOpts){
+  const row=mkRow(isUser);
+  const bub=document.createElement('div');
+  bub.className='bub '+(isUser?'u':'ai');
+  bub.innerHTML=html;
+  if(withOpts){
+    const od=document.createElement('div');od.className='opts';
+    withOpts.items.forEach(o=>{
+      const btn=document.createElement('button');btn.className='opt';
+      if(withOpts.style==='mood'){if(o.includes('Great'))btn.classList.add('mg');else if(o.includes('Okay'))btn.classList.add('mo');else btn.classList.add('mb');}
+      btn.textContent=o;
+      btn.onclick=()=>{disableOpts();addMsg(o,true);setTimeout(()=>withOpts.cb(o),100);};
+      od.appendChild(btn);
+    });
+    bub.appendChild(od);
+  }
+  row.appendChild(bub);
+  body().appendChild(row);scroll();
+  return bub;
+}
+
+function disableOpts(){document.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;b.style.opacity='0.5';});}
+
+function addCats(label,cats,cb){
+  const row=mkRow(false);
+  const bub=document.createElement('div');bub.className='bub ai';
+  bub.innerHTML='<div style="font-size:13px;margin-bottom:2px">'+label+'</div>';
+  const grid=document.createElement('div');grid.className='cat-grid';
+  cats.forEach(c=>{
+    const card=document.createElement('div');card.className='cat';
+    card.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="flex-shrink:0;color:var(--pgp-text3)">'+c.svg+'</svg><div><div class="cat-label">'+c.label+'</div><div class="cat-sub">'+c.sub+'</div></div>';
+    card.onclick=()=>{grid.querySelectorAll('.cat').forEach(x=>x.style.pointerEvents='none');addMsg(c.label,true);setTimeout(()=>cb(c.label),100);};
+    grid.appendChild(card);
+  });
+  bub.appendChild(grid);
+  row.appendChild(bub);body().appendChild(row);scroll();
+}
+
+function addTyping(cb,delay){
+  delay=delay||900;
+  const row=mkRow(false);row.id='trow';
+  const bub=document.createElement('div');bub.className='bub ai';
+  bub.innerHTML='<div class="tdots"><span></span><span></span><span></span></div>';
+  row.appendChild(bub);body().appendChild(row);scroll();
+  setTimeout(()=>{const t=B('trow');if(t)t.remove();cb();},delay);
+}
+
+function addResCard(){
+  setTimeout(()=>{
+    const p=P[cp];
+    const card=document.createElement('div');card.className='rc';card.id='rcard';
+    card.innerHTML='<div class="rq">Did that help? 😊</div><div class="rbs"><button class="rb y" onclick="handleRes(\'yes\')">Yes, that helped!</button><button class="rb pt" onclick="handleRes(\'partial\')">Partially</button><button class="rb n" onclick="handleRes(\'no\')">Not really</button></div>';
+    body().appendChild(card);scroll();
+  },400);
+}
+function removeResCard(){const r=B('rcard');if(r)r.remove();}
+
+const CATS=[
+  {svg:'<path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>',label:'My Pay & Benefits',sub:'Salary, variable, PF, tax'},
+  {svg:'<path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/>',label:'My Leaves & Time Off',sub:'Balance, applying, policy'},
+  {svg:'<path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>',label:'Policies & Guidelines',sub:'WFH, travel, referral, exit'},
+  {svg:'<path d="M23 6.5c0-2.49-2.01-4.5-4.5-4.5-1.55 0-2.91.79-3.74 2H5L3 6l2 2H3l-1 1 2 2H3l-1 1 2 2h.09C3.42 15.16 3 16.28 3 17.5 3 19.99 5.01 22 7.5 22c2.21 0 4.06-1.53 4.42-3.56L15 16.5V14h2v-2h2v-2h1.5c-.01-.01 2.5-1.01 2.5-3.5zM7.5 20C6.12 20 5 18.88 5 17.5S6.12 15 7.5 15 10 16.12 10 17.5 8.88 20 7.5 20zM18.5 9c-.83 0-1.5-.67-1.5-1.5S17.67 6 18.5 6s1.5.67 1.5 1.5S19.33 9 18.5 9z"/>',label:'My Growth & Appraisal',sub:'Reviews, increments, KPIs'},
+  {svg:'<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>',label:'Something Personal',sub:'Conflicts, grievances, support'},
+];
+
+function render(){
+  body().innerHTML='';busy=false;
+  const p=P[cp];
+  addMsg('Hi '+p.name+'! 👋 I\'m ClearDesk, your People Desk at Zyla. I\'m here for anything — leaves, pay, policies, or just a conversation.');
+  setTimeout(()=>{
+    addMsg('How are you doing today?',false,{style:'mood',items:['😊 Great!','😐 Okay!','😔 Not great'],cb:handleMood});
+  },500);
+}
+
+function handleMood(v){
+  busy=true;
+  const p=P[cp];
+  let r='';
+  if(v.includes('Great'))r='Love that energy, '+p.name+'! 🙌 Let\'s keep it going.';
+  else if(v.includes('Okay'))r='That\'s alright — we all have those days. I\'ve got you.';
+  else r='I\'m sorry to hear that, '+p.name+'. Whatever\'s going on, I\'m here. 💙';
+  addTyping(()=>{addMsg(r);setTimeout(showCats,500);busy=false;},700);
+}
+
+function showCats(){addCats('What would you like help with today?',CATS,handleCat);}
+
+function handleCat(cat){
+  busy=true;
+  if(cat==='My Pay & Benefits'){
+    addTyping(()=>{
+      if(cp==='riya'){addMsg('Got it, Riya. Are you looking for a specific number, or would you like the full picture of your compensation?',false,{items:['Give me the full picture','Just my in-hand salary','My variable pay status','My PF details'],cb:handleCompQ});}
+      else{addMsg('Sure, Arjun! What would you like to know?',false,{items:['Full breakdown please','My variable pay status','My salary slip','PF details'],cb:handleCompQ});}
+      busy=false;
+    });
+  } else if(cat==='My Leaves & Time Off'){
+    addTyping(()=>{addMsg('Of course! What do you need?',false,{items:['My current leave balance','How to apply for leave','Leave carry-forward rules','Types of leaves available'],cb:handleLeaveQ});busy=false;});
+  } else if(cat==='Policies & Guidelines'){
+    addTyping(()=>{addMsg('Sure — which policy?',false,{items:['WFH policy','Travel & reimbursement','Referral bonus','Exit process'],cb:handlePolicyQ});busy=false;});
+  } else if(cat==='My Growth & Appraisal'){
+    addTyping(()=>{addMsg('Happy to help. What are you looking for?',false,{items:['Next appraisal cycle details','How performance is rated','My last increment','How self-assessment works'],cb:handleAppraisalQ});busy=false;});
+  } else if(cat==='Something Personal'){
+    addTyping(()=>{
+      const p=P[cp];
+      addMsg('I\'m here, '+p.name+'. This is a safe space — anything you share stays between us. 💙');
+      setTimeout(()=>{addMsg('Is it something at work, or something more personal?',false,{items:['Something at work','I have a conflict with my manager','I want to raise a grievance','Something personal'],cb:handlePersonal});busy=false;},600);
+    });
+  }
+}
+
+function iC(html){return '<div class="ic">'+html+'</div>';}
+function row(l,v,cls){return '<div class="ir"><span class="il">'+l+'</span><span class="iv'+(cls?' '+cls:'')+'">'+v+'</span></div>';}
+function bdg(type,txt){return '<span class="bdg '+type+'">'+txt+'</span>';}
+function src(type,txt){return '<span class="src '+type+'">'+txt+'</span>';}
+function hl(txt){return '<div class="hl">'+txt+'</div>';}
+
+function handleCompQ(v){
+  busy=true;
+  if(v==='Give me the full picture'||v==='Full breakdown please'){showFullComp();}
+  else if(v==='Just my in-hand salary'){
+    addTyping(()=>{
+      const html=cp==='riya'
+        ?bdg('bf','✓ Confirmed')+src('sl','Your payroll records')+'<br><br>Your April 2025 in-hand salary is <strong>₹1,38,240</strong>.'+iC(row('Gross','₹1,55,833')+row('TDS','₹5,193')+row('PF (your share)','₹12,600')+row('In-hand','₹1,38,240','g'))
+        :bdg('bf','✓ Confirmed')+src('sl','Your payroll records')+'<br><br>Your April 2025 in-hand salary is <strong>₹54,200</strong>.'+iC(row('Gross','₹59,500')+row('PF (your share)','₹5,140')+row('TDS','₹160')+row('In-hand','₹54,200','g'));
+      addMsg(html);addResCard();busy=false;
+    });
+  } else if(v==='My variable pay status'){
+    addTyping(()=>{
+      const html=cp==='riya'
+        ?bdg('bf','✓ Confirmed')+src('sl','Your records')+'<br><br>Your variable is 15% of CTC — <strong>₹3,30,000/year</strong> (₹82,500/quarter).'+iC(row('Q1 2025 payout','₹41,250 — paid Mar 31','g')+row('Q2 2025 status','Pending — targets in review','a'))+hl('💡 Your Q1 payout was on time and in full — a strong signal for Q2!')
+        :bdg('bp','⚠ Partial')+src('sr','Policy + your records')+'<br><br>Your variable is 15% of CTC — <strong>₹1,26,000/year</strong> (~₹31,500/quarter).'+iC(row('Q1 2025 status','Pending — targets not signed off','a'))+hl('I don\'t have visibility into Vikram\'s sign-off yet. Worth a quick check-in with him or Priya at HR.');
+      addMsg(html);addResCard();busy=false;
+    });
+  } else if(v==='My PF details'||v==='PF details'){
+    addTyping(()=>{
+      const mine=cp==='riya'?'₹12,600':'₹5,140';
+      addMsg(bdg('bf','✓ Confirmed')+src('sl','Your records')+'<br><br>Your PF is active from Day 1 at Zyla.'+iC(row('Your contribution (12%)',mine+'/month')+row('Zyla\'s contribution (12%)',mine+'/month → your EPF','g')+row('Interest rate','8.15% p.a. (FY25)'))+hl('Check your EPF balance on epfindia.gov.in. Need your UAN? Message kavita.rao@zyla.in.'));
+      addResCard();busy=false;
+    });
+  } else if(v==='My salary slip'){
+    addTyping(()=>{
+      addMsg(bdg('bf','✓ Confirmed')+src('sl','Your payroll records')+'<br><br>Your April 2025 payslip:'+iC(row('Gross','₹59,500')+row('In-hand','₹54,200','g'))+' Payslips are emailed by the 3rd of every month. Need an older one? Email hr@zyla.in with your employee ID (ZYL-0178).');
+      addResCard();busy=false;
+    });
+  }
+}
+
+function showFullComp(){
+  addTyping(()=>{
+    if(cp==='riya'){
+      addMsg(bdg('bf','✓ Full picture')+src('sl','Your records + Zyla policy')+'<br><br><strong>Riya\'s complete compensation — 2025</strong>'+iC(row('Annual CTC','₹22,00,000')+row('Fixed (85%)','₹18,70,000')+row('Variable (15%)','₹3,30,000')+row('Monthly gross','₹1,55,833')+row('Monthly in-hand','₹1,38,240','g')+row('PF — your share/month','₹12,600')+row('PF — Zyla\'s share/month','₹12,600 → your EPF','g')+row('TDS/month','₹5,193')+row('Last increment','12% · Oct 2024','g')+row('Q1 variable paid','₹41,250 · Mar 31','g')+row('Referral bonus pending','₹12,500 · due July 2025','a'))+hl('💡 Zyla puts ₹1,51,200/year into your EPF — on top of your take-home. Your ₹12,500 referral tranche (Sneha Joshi) lands automatically in July. No action needed from you.'));
+      setTimeout(()=>{addMsg('That\'s your full picture, Riya. Anything you\'d like to dig into further?');addResCard();busy=false;},500);
+    } else {
+      addMsg(bdg('bf','✓ Full picture')+src('sl','Your records + Zyla policy')+'<br><br><strong>Arjun\'s complete compensation — 2025</strong>'+iC(row('Annual CTC','₹8,40,000')+row('Fixed (85%)','₹7,14,000')+row('Variable (15%)','₹1,26,000')+row('Monthly gross','₹59,500')+row('Monthly in-hand','₹54,200','g')+row('PF — your share/month','₹5,140')+row('Zyla\'s PF/month','₹5,140 → your EPF','g')+row('Variable Q1 status','Pending sign-off','a'))+hl('💡 Variable kicks in properly post-confirmation in August. Q1 payout depends on Vikram\'s sign-off — worth a quick check-in.'));
+      setTimeout(()=>{addMsg('That\'s your full picture, Arjun. Any number you\'d like me to explain further?');addResCard();busy=false;},500);
+    }
+  },1000);
+}
+
+function handleLeaveQ(v){
+  busy=true;
+  addTyping(()=>{
+    if(v==='My current leave balance'){
+      const html=cp==='riya'
+        ?bdg('bf','✓ Confirmed')+src('sl','Your records')+'<br><br>'+iC(row('Casual leave','6 remaining','g')+row('Sick leave','5 remaining','g')+row('Earned leave','11 remaining','g'))+hl('⚠️ Casual leaves lapse Dec 31 — worth planning them before year end!')
+        :bdg('bf','✓ Confirmed')+src('sl','Your records')+'<br><br>'+iC(row('Casual leave','3 remaining','g')+row('Sick leave','6 remaining','g')+row('Earned leave','0 — starts after confirmation (Aug 16)','a'));
+      addMsg(html);
+    } else if(v==='How to apply for leave'){
+      addMsg(bdg('bf','✓ Process')+src('sp','Zyla leave process')+'<br><br>Here\'s how to apply at Zyla:'+iC(row('Step 1','Inform manager on Slack (48hrs in advance)')+row('Step 2','Manager approves on Slack')+row('Step 3','HR auto-notified, leave updated in tracker'))+hl('No HRMS yet at Zyla — leaves tracked in a shared Google Sheet by Kavita (kavita.rao@zyla.in).'));
+    } else if(v==='Leave carry-forward rules'){
+      addMsg(bdg('bf','✓ Policy')+src('sp','Zyla Leave Policy')+'<br><br>'+iC(row('Casual (12/yr)','Lapse Dec 31, non-encashable','a')+row('Sick (6/yr)','Up to 3 days carry forward','g')+row('Earned (15/yr)','Carry forward up to 30 days, encashable','g')));
+    } else {
+      addMsg(bdg('bf','✓ Policy')+src('sp','Zyla Leave Policy')+'<br><br>'+iC(row('Casual leave','12 days/year')+row('Sick leave','6 days/year')+row('Earned leave','15 days/year')+row('Maternity','26 weeks')+row('Paternity','10 days')+row('Bereavement','3 days')));
+    }
+    addResCard();busy=false;
+  });
+}
+
+function handlePolicyQ(v){
+  busy=true;
+  addTyping(()=>{
+    if(v==='WFH policy'){
+      addMsg(bdg('bf','✓ Policy')+src('sp','Zyla WFH Policy')+'<br><br>'+iC(row('Mandatory office','Tue, Wed, Thu')+row('WFH days','Mon, Fri','g')+row('Full remote','VP+ approval needed','a')+row('Sick WFH (<2 days)','Allowed, no leave consumed','g')));
+    } else if(v==='Travel & reimbursement'){
+      addMsg(bdg('bf','✓ Policy')+src('sp','Zyla Travel Policy')+'<br><br>'+iC(row('Internet allowance','₹1,000/month','g')+row('Mobile (sales/leadership)','₹500/month','g')+row('Local travel','Actuals up to ₹2,000/day')+row('Hotel (outstation)','Up to ₹3,000/night')+row('Per diem','₹500/day')+row('Flights','Economy only'))+hl('Claim via Google Form by 5th of next month with bills. Processed with payroll.'));
+    } else if(v==='Referral bonus'){
+      addMsg(bdg('bf','✓ Policy')+src('sp','Zyla Referral Policy')+'<br><br>'+iC(row('Non-tech roles','₹15,000','g')+row('Tech roles','₹25,000','g')+row('First tranche (50%)','On joining')+row('Second tranche (50%)','After 6 months'))+hl('Referral must be submitted before the candidate applies directly.'));
+    } else {
+      addMsg(bdg('bf','✓ Process')+src('sp','Zyla Exit Process')+'<br><br>'+iC(row('Notice period','60 days (confirmed employees)')+row('Step 1','Written resignation to manager + hr@zyla.in')+row('Step 2','Asset return, KT, access revocation')+row('Step 3','F&F settlement within 30 days')+row('Earned leaves','Encashed in F&F','g')));
+    }
+    addResCard();busy=false;
+  });
+}
+
+function handleAppraisalQ(v){
+  busy=true;
+  addTyping(()=>{
+    if(v==='Next appraisal cycle details'){
+      addMsg(bdg('bf','✓ Policy')+src('sp','Zyla Appraisal Policy')+'<br><br>Next cycle: <strong>October 2025</strong>'+iC(row('Week 1','Self-assessment form')+row('Week 2','Manager review')+row('Week 3','HR calibration')+row('Week 4','Ratings + increment letters')+row('Effective date','October 1','g')));
+    } else if(v==='How performance is rated'){
+      addMsg(bdg('bf','✓ Policy')+src('sp','Zyla Performance Policy')+'<br><br>'+iC(row('Exceptional','Top band','g')+row('Exceeds Expectations','Strong performer','g')+row('Meets Expectations','On track')+row('Needs Improvement','PIP may follow','a'))+hl('Ratings are set against 5 KPIs defined at the start of each half, plus a qualitative growth section.'));
+    } else if(v==='My last increment'){
+      const html=cp==='riya'
+        ?bdg('bf','✓ Confirmed')+src('sl','Your records')+'<br><br>'+iC(row('Last increment','12% — October 2024','g')+row('Effective from','October 1, 2024'))+hl('A 12% increment is above the typical Zyla band — strong recognition, Riya!')
+        :bdg('bf','✓ Confirmed')+src('sl','Your records')+'<br><br>You joined in February 2025 and are currently on probation — your first formal appraisal will be around August/September 2025 post-confirmation, Arjun.';
+      addMsg(html);
+    } else {
+      addMsg(bdg('bf','✓ Process')+src('sp','Zyla appraisal process')+'<br><br>The self-assessment is a Google Form shared by HR at the start of the cycle. You rate yourself on 5 KPIs set at the beginning of the half, plus a qualitative growth and learning section. Takes about 30–45 minutes to do thoughtfully — worth every minute!');
+    }
+    addResCard();busy=false;
+  });
+}
+
+function handlePersonal(v){
+  busy=true;
+  if(v.includes('conflict')||v.includes('work')){
+    addTyping(()=>{
+      const p=P[cp];
+      addMsg('I hear you, '+p.name+'. Before we go into options — I want to check in first.');
+      setTimeout(()=>{addMsg('Have you spoken to anyone about this yet?',false,{items:['No — this is the first time I\'m saying it out loud','I\'ve mentioned it to a colleague','I\'ve already spoken to HR'],cb:handleSpoken});busy=false;},600);
+    });
+  } else if(v.includes('grievance')){
+    addTyping(()=>{addMsg('Of course — I\'ll walk you through Zyla\'s grievance process step by step.');setTimeout(()=>{showGrievance();addResCard();busy=false;},500);});
+  } else {
+    addTyping(()=>{addMsg('I\'m here. Take your time — tell me what\'s going on and we\'ll figure it out together.');busy=false;},700);
+  }
+}
+
+function handleSpoken(v){
+  busy=true;
+  addTyping(()=>{
+    const p=P[cp];
+    if(v.includes('first time')){
+      addMsg('Thank you for trusting me with this, '+p.name+'. That takes real courage. 💙');
+      setTimeout(()=>{addMsg('What best describes what\'s been happening?',false,{items:['My manager is being unfair or dismissive','There\'s pressure I can\'t manage','I feel unheard','It\'s affecting my wellbeing'],cb:handleSituation});busy=false;},700);
+    } else if(v.includes('colleague')){
+      addMsg('Good — it helps to have had someone to talk to.');
+      setTimeout(()=>{addMsg('What feels like the right next step?',false,{items:['I want to understand my options','Talk to HR informally','Raise a formal grievance','I\'m not sure yet'],cb:handleSituation});busy=false;},600);
+    } else {
+      addMsg('Okay — so HR is already in the loop. That was the right call.');
+      setTimeout(()=>{addMsg('What\'s happened since?',false,{items:['Things improved','It didn\'t change anything','I want to escalate','Understand the formal process'],cb:handleSituation});busy=false;},600);
+    }
+  });
+}
+
+function handleSituation(v){
+  busy=true;
+  addTyping(()=>{
+    const p=P[cp];
+    addMsg(p.name+', what you\'re describing is real — and it\'s okay to acknowledge that it\'s hard.');
+    setTimeout(()=>{showGrievance();setTimeout(()=>{addMsg('Would it help if I drafted a message to Priya at HR for you? You can edit it however you like.',false,{items:['Yes, draft a message to HR','No, I\'ll reach out myself','Not yet — I need to think'],cb:handleDraftDecision});busy=false;},600);},500);
+  },800);
+}
+
+function showGrievance(){
+  addMsg(bdg('bf','✓ Policy')+src('sp','Zyla Grievance Policy')+'<br><br>'+iC(row('Step 1','Confidential chat with Priya Nair (HR)')+row('Step 2','Written grievance to hr@zyla.in if unresolved')+row('Step 3','HR + Leadership review, 15 working days')+row('Protection','Anti-retaliation is explicit policy','g'))+hl('Step 1 is confidential and doesn\'t trigger anything formal unless you want it to. Priya\'s job is to support you — not judge.'));
+}
+
+function handleDraftDecision(v){
+  busy=true;
+  if(v.includes('Yes')){
+    addTyping(()=>{
+      const p=P[cp];
+      addMsg(bdg('bf','✓ Draft ready')+src('sp','For: priya.nair@zyla.in')+'<br><br><div class="draft-box">Hi Priya,<br><br>I hope you\'re well. I\'ve been going through a difficult situation at work and I\'d appreciate a confidential conversation when you have time.<br><br>I\'m not looking to escalate formally at this point — I just need some guidance and a safe space to talk.<br><br>Would you be available for a quick call or chat this week?<br><br>Thank you,<br>'+p.full+'</div>'+hl('Send to priya.nair@zyla.in — copy and adjust as needed.'));
+      setTimeout(()=>{addMsg(p.name+', reaching out is always the hardest part. After that, you won\'t be carrying this alone. 💙');addResCard();busy=false;},600);
+    },800);
+  } else if(v.includes('Not yet')){
+    addTyping(()=>{const p=P[cp];addMsg('That\'s completely okay, '+p.name+'. Whenever you\'re ready — I\'ll be right here.');addResCard();busy=false;},600);
+  } else {
+    addTyping(()=>{addMsg('Of course — priya.nair@zyla.in whenever you feel ready. She\'s genuinely approachable.');addResCard();busy=false;},600);
+  }
+}
+
+function handleRes(type){
+  removeResCard();
+  const p=P[cp];
+  if(type==='yes'){
+    addMsg('Yes, that helped!',true);
+    addTyping(()=>{
+      addMsg('Really glad I could help! 🙌');
+      setTimeout(()=>{addMsg('Is there anything else I can help you with today, '+p.name+'?',false,{items:['Yes, I have another question','No, I\'m good for now'],cb:handleMore});busy=false;},500);
+    },500);
+  } else if(type==='partial'){
+    addMsg('Partially',true);
+    addTyping(()=>{
+      const row2=mkRow(false);const bub=document.createElement('div');bub.className='bub ai';
+      bub.innerHTML='No worries — tell me what\'s still unclear and I\'ll dig deeper.';
+      const inp=document.createElement('input');inp.className='cl-inp';inp.placeholder='What\'s still unclear, '+p.name+'?';
+      const btn=document.createElement('button');btn.className='cl-send';btn.textContent='Send';
+      btn.onclick=()=>{const t=inp.value.trim();if(!t)return;row2.remove();addMsg(t,true);addTyping(()=>{addMsg('Thanks for clarifying, '+p.name+'. Based on Zyla\'s records and policies, here\'s what I can add — and if it still needs a human, Priya at priya.nair@zyla.in is your best next step.');addResCard();busy=false;},800);};
+      bub.appendChild(inp);bub.appendChild(btn);row2.appendChild(bub);body().appendChild(row2);scroll();
+      setTimeout(()=>inp.focus(),100);busy=false;
+    },500);
+  } else {
+    addMsg('Not really',true);
+    addTyping(()=>{addMsg('I\'m sorry I didn\'t fully land that, '+p.name+'! Let me try a different angle.');setTimeout(()=>{showCats();busy=false;},500);},500);
+  }
+}
+
+function handleMore(v){
+  busy=true;
+  const p=P[cp];
+  if(v.includes('Yes')){addTyping(()=>{addMsg('Of course! What else can I help with?');setTimeout(()=>{showCats();busy=false;},400);},500);}
+  else{addTyping(()=>{addMsg('Have a wonderful day, '+p.name+'! I\'m always here whenever you need me. 👋');busy=false;},500);}
+}
+
+function triggerFlow(type){
+  if(type==='comp'){switchP('riya');}
+  else if(type==='conflict'){switchP('arjun');}
+}
+
+function sendFree(){
+  const input=B('ci');const t=input.value.trim();
+  if(!t||busy)return;
+  input.value='';busy=true;
+  addMsg(t,true);
+  const p=P[cp];const tl=t.toLowerCase();
+  addTyping(()=>{
+    if(tl.includes('leave')||tl.includes('leaves'))handleLeaveQ('My current leave balance');
+    else if(tl.includes('in-hand')||tl.includes('salary'))handleCompQ('Just my in-hand salary');
+    else if(tl.includes('variable'))handleCompQ('My variable pay status');
+    else if(tl.includes('pf')||tl.includes('provident'))handleCompQ('My PF details');
+    else if(tl.includes('appraisal')||tl.includes('increment'))handleAppraisalQ('Next appraisal cycle details');
+    else if(tl.includes('wfh')||tl.includes('work from home'))handlePolicyQ('WFH policy');
+    else if(tl.includes('referral'))handlePolicyQ('Referral bonus');
+    else if(tl.includes('probation')){addMsg(cp==='arjun'?bdg('bf','✓ Confirmed')+src('sl','Your records')+'<br><br>You\'re on probation until <strong>August 16, 2025</strong>. Confirmation letter issued by end of August.':bdg('bf','✓ Confirmed')+src('sl','Your records')+'<br><br>You\'re a confirmed employee at Zyla, '+p.name+'.');addResCard();busy=false;}
+    else if(tl.includes('grievance')||tl.includes('conflict')||tl.includes('manager'))handlePersonal('conflict');
+    else if(tl.includes('payslip')||tl.includes('slip'))handleCompQ('My salary slip');
+    else if(tl.includes('travel')||tl.includes('reimburse'))handlePolicyQ('Travel & reimbursement');
+    else if(tl.includes('exit')||tl.includes('resign'))handlePolicyQ('Exit process');
+    else{
+      addMsg('That\'s a thoughtful question, '+p.name+'. I want to make sure I give you the right answer — let me point you to the best person for this one.',false,{
+        items:['Draft a message to HR for me','I\'ll reach out myself'],
+        cb:(v)=>{
+          if(v.includes('Draft')){addTyping(()=>{addMsg(bdg('bf','✓ Draft ready')+src('sp','For: priya.nair@zyla.in')+'<br><br><div class="draft-box">Hi Priya,<br><br>I have a question about: "'+t+'"<br><br>Could you help clarify this when you get a chance?<br><br>Thank you,<br>'+p.full+'</div>');addResCard();busy=false;},700);}
+          else{addTyping(()=>{addMsg('Of course — priya.nair@zyla.in or kavita.rao@zyla.in. They\'ll get back to you quickly!');addResCard();busy=false;},500);}
+        }
+      });
+      busy=false;
+    }
+  },900);
+}
+
+render();
+</script>
+</body>
+</html>
